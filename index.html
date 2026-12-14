@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K E Y // D E L T A — Steam &amp; Key Market Price Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="grid-overlay-on">
+  <!-- Subtle Animated Dot-Matrix / Bayer Dither Architectural Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Micro-Telemetry Layer for Click Feedback -->
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <!-- Top Strict Architectural Header -->
+  <header class="top-bar">
+    <div class="brand-block">
+      <div class="brand-mark" id="brand-mark-slot" title="Refresh Market Index"></div>
+      <div class="brand-meta">
+        <div class="brand-title-row">
+          <h1 class="brand-title">KEY//DELTA</h1>
+          <span class="sys-tag">SYS.26 // PIXEL.INDEX</span>
+        </div>
+        <p class="brand-sub">STEAM STORE &amp; KEY MARKET ARBITRAGE TERMINAL</p>
+      </div>
+    </div>
+
+    <!-- Live Market Telemetry Strip -->
+    <div class="telemetry-strip">
+      <div class="telemetry-cell">
+        <span class="tel-label">01 // INDEXED TITLES</span>
+        <span class="tel-val" id="stat-total-deals">00</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tel-label">02 // PEAK DISCOUNT</span>
+        <span class="tel-val accent-lime" id="stat-max-discount">0%</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tel-label">03 // KEY MARKET LEAD</span>
+        <span class="tel-val" id="stat-key-wins">00</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tel-label">04 // MEAN ENTRY PRICE</span>
+        <span class="tel-val" id="stat-avg-price">$0.00</span>
+      </div>
+    </div>
+
+    <!-- Utility Controls -->
+    <div class="utility-controls">
+      <div class="status-pill" id="api-status-badge">
+        <span class="status-dot"></span>
+        <span>FEED: LIVE</span>
+      </div>
+
+      <label class="ctrl-select-box" title="Display Currency">
+        <span class="ctrl-prefix">CCY</span>
+        <select id="currency-select" aria-label="Select Currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="PLN">PLN (zł)</option>
+          <option value="UAH">UAH (₴)</option>
+          <option value="RUB">RUB (₽)</option>
+          <option value="BRL">BRL (R$)</option>
+        </select>
+      </label>
+
+      <button type="button" id="btn-sfx-toggle" class="ctrl-btn active" title="Toggle Tactile UI Clicks">
+        <span class="status-sq"></span> AUDIO
+      </button>
+
+      <button type="button" id="btn-grid-toggle" class="ctrl-btn active" title="Toggle Pixel Matrix Grid Overlay">
+        <span class="status-sq"></span> MATRIX
+      </button>
+
+      <button type="button" id="btn-watchlist-open" class="ctrl-btn-primary" title="Open Saved Watchlist">
+        <span id="watchlist-icon-slot"></span>
+        <span>WATCHLIST</span>
+        <span class="count-tag" id="loot-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Market Overview & Featured Arbitrage Banner -->
+    <section class="overview-grid">
+      <div class="terminal-brief">
+        <div class="brief-top">
+          <span class="section-index">00 // MARKET BRIEF</span>
+          <span class="brief-timestamp" id="live-clock">UTC // SYNCED</span>
+        </div>
+        <p class="brief-readout" id="terminal-readout">
+          Initializing price feed across Official Steam Store and 30+ verified key distributors...
+        </p>
+        <div class="preset-bar">
+          <span class="preset-label">QUICK FILTERS:</span>
+          <button type="button" class="preset-btn" data-quick-preset="under5">&lt; $5.00 ENTRY</button>
+          <button type="button" class="preset-btn" data-quick-preset="crit85">85%+ MARKDOWN</button>
+          <button type="button" class="preset-btn" data-quick-preset="aaa">MAJOR RELEASES</button>
+          <button type="button" class="preset-btn" data-quick-preset="overwhelming">90%+ RATING</button>
+          <button type="button" class="preset-btn" data-quick-preset="reset">CLEAR ALL</button>
+        </div>
+      </div>
+
+      <!-- Featured Benchmark Card -->
+      <div class="benchmark-panel" id="spotlight-mini">
+        <div class="benchmark-head">
+          <span class="section-index">PEAK SPREAD // TOP INDEXED DEAL</span>
+          <span class="pixel-badge-lime">HIGH VALUE</span>
+        </div>
+        <div class="benchmark-body" id="spotlight-body">
+          <div class="loading-mono">SYNCHRONIZING...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strict Segmented Mode Switcher -->
+    <nav class="mode-switcher" aria-label="Market Segment">
+      <button type="button" class="segment-tab active" data-mode="all">
+        <div class="seg-top">
+          <span class="seg-index">01</span>
+          <span class="seg-icon" id="tab-icon-all"></span>
+        </div>
+        <span class="seg-title">COMBINED INDEX</span>
+        <span class="seg-sub">Lowest price across Steam &amp; Key Stores</span>
+      </button>
+
+      <button type="button" class="segment-tab" data-mode="keystore">
+        <div class="seg-top">
+          <span class="seg-index">02</span>
+          <span class="seg-icon" id="tab-icon-key"></span>
+        </div>
+        <span class="seg-title">KEY DISTRIBUTORS</span>
+        <span class="seg-sub">Fanatical, GMG, Humble, Gamesplanet, GameBillet</span>
+      </button>
+
+      <button type="button" class="segment-tab" data-mode="steam">
+        <div class="seg-top">
+          <span class="seg-index">03</span>
+          <span class="seg-icon" id="tab-icon-steam"></span>
+        </div>
+        <span class="seg-title">STEAM DIRECT</span>
+        <span class="seg-sub">Official Valve Steam Store listings only</span>
+      </button>
+
+      <button type="button" class="segment-tab" data-mode="duel">
+        <div class="seg-top">
+          <span class="seg-index">04</span>
+          <span class="seg-icon" id="tab-icon-duel"></span>
+        </div>
+        <span class="seg-title">SPREAD COMPARISON</span>
+        <span class="seg-sub">Live Key Market vs. Steam Store price delta</span>
+      </button>
+    </nav>
+
+    <!-- Filter & Search Control Matrix -->
+    <section class="filter-matrix" aria-label="Search and Parameters">
+      <div class="search-bar-row">
+        <div class="search-field">
+          <span class="search-glyph" id="search-icon-slot"></span>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="QUERY TITLE (E.G. CYBERPUNK, ELDEN RING, RESIDENT EVIL, BATMAN, DOOM)..."
+            autocomplete="off"
+          />
+          <button type="button" id="btn-clear-search" class="clear-btn hidden" title="Clear query">✕</button>
+        </div>
+        <button type="button" id="btn-search-run" class="action-btn-lime">
+          EXECUTE QUERY
+        </button>
+        <button type="button" id="btn-surprise" class="action-btn-outline" title="Inspect a random indexed deal">
+          RANDOM SAMPLE
+        </button>
+      </div>
+
+      <!-- Quick Query Tags -->
+      <div class="quick-tags-bar">
+        <span class="tags-caption">INDEX TAGS:</span>
+        <button type="button" class="query-tag" data-query="Batman">BATMAN</button>
+        <button type="button" class="query-tag" data-query="Resident Evil">RESIDENT EVIL</button>
+        <button type="button" class="query-tag" data-query="Witcher">THE WITCHER</button>
+        <button type="button" class="query-tag" data-query="Fallout">FALLOUT</button>
+        <button type="button" class="query-tag" data-query="Monster Hunter">MONSTER HUNTER</button>
+        <button type="button" class="query-tag" data-query="Total War">TOTAL WAR</button>
+        <button type="button" class="query-tag" data-query="DOOM">DOOM</button>
+        <button type="button" class="query-tag" data-query="Assassin">ASSASSIN'S CREED</button>
+        <button type="button" class="query-tag" data-query="Star Wars">STAR WARS</button>
+      </div>
+
+      <!-- Parameter Columns -->
+      <div class="param-grid">
+        <div class="param-cell">
+          <label for="sort-select" class="param-label">SORT PARAMETER</label>
+          <select id="sort-select" class="strict-select">
+            <option value="DealRating">VALUE INDEX (HIGH → LOW)</option>
+            <option value="Savings">DISCOUNT % (HIGH → LOW)</option>
+            <option value="Price">UNIT PRICE (LOW → HIGH)</option>
+            <option value="Reviews">STEAM RATING %</option>
+            <option value="Metacritic">METACRITIC SCORE</option>
+            <option value="Recent">RECENTLY UPDATED</option>
+            <option value="Title">ALPHABETICAL (A → Z)</option>
+          </select>
+        </div>
+
+        <div class="param-cell">
+          <label for="store-select" class="param-label">VENDOR SOURCE</label>
+          <select id="store-select" class="strict-select">
+            <option value="all">ALL VERIFIED VENDORS</option>
+            <option value="1">STEAM (OFFICIAL STORE)</option>
+            <option value="15">FANATICAL (KEY STORE)</option>
+            <option value="3">GREENMANGAMING (KEY STORE)</option>
+            <option value="11">HUMBLE STORE (KEY STORE)</option>
+            <option value="2">GAMERSGATE (KEY STORE)</option>
+            <option value="27">GAMESPLANET (KEY STORE)</option>
+            <option value="23">GAMEBILLET (KEY STORE)</option>
+            <option value="21">WINGAMESTORE (KEY STORE)</option>
+            <option value="30">INDIEGALA (KEY STORE)</option>
+            <option value="7">GOG.COM</option>
+            <option value="25">EPIC GAMES STORE</option>
+          </select>
+        </div>
+
+        <div class="param-cell">
+          <div class="param-label-split">
+            <label for="price-slider" class="param-label">PRICE CEILING</label>
+            <span class="param-readout" id="price-readout">UNLIMITED ($50+)</span>
+          </div>
+          <input
+            type="range"
+            id="price-slider"
+            class="strict-slider"
+            min="2"
+            max="50"
+            step="1"
+            value="50"
+          />
+        </div>
+
+        <div class="param-cell">
+          <label for="discount-select" class="param-label">MINIMUM MARKDOWN</label>
+          <select id="discount-select" class="strict-select">
+            <option value="0">ALL ACTIVE DISCOUNTS</option>
+            <option value="50">≥ 50% MARKDOWN</option>
+            <option value="70">≥ 70% MARKDOWN</option>
+            <option value="80">≥ 80% MARKDOWN</option>
+            <option value="90">≥ 90% MARKDOWN</option>
+          </select>
+        </div>
+
+        <div class="param-cell">
+          <label for="rating-select" class="param-label">MINIMUM REVIEW SCORE</label>
+          <select id="rating-select" class="strict-select">
+            <option value="0">ANY REVIEW SCORE</option>
+            <option value="70">≥ 70% POSITIVE</option>
+            <option value="80">≥ 80% VERY POSITIVE</option>
+            <option value="90">≥ 90% ACCLAIMED</option>
+          </select>
+        </div>
+
+        <div class="param-cell param-toggles">
+          <label class="strict-check">
+            <input type="checkbox" id="chk-steamworks" checked />
+            <span class="check-box"></span>
+            <span class="check-label">STEAM DRM ACTIVATION ONLY</span>
+          </label>
+          <label class="strict-check">
+            <input type="checkbox" id="chk-aaa" />
+            <span class="check-box"></span>
+            <span class="check-label">MAJOR RELEASES (MSRP &gt; $29)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Meta Strip -->
+    <div class="results-meta-bar">
+      <div class="results-count-label">
+        DISPLAYING <span class="accent-lime" id="shown-count">0</span> INDEXED OFFERS
+      </div>
+      <div class="tier-scale">
+        <span class="scale-caption">DISCOUNT BAND:</span>
+        <span class="band-pill band-90">■ 90%+ TIER-S</span>
+        <span class="band-pill band-75">■ 75–89% TIER-A</span>
+        <span class="band-pill band-50">■ 50–74% TIER-B</span>
+        <span class="band-pill band-base">■ &lt;50% STANDARD</span>
+      </div>
+    </div>
+
+    <!-- Deals Grid -->
+    <section id="deals-grid" class="deals-grid" aria-live="polite"></section>
+
+    <!-- Pagination Bar -->
+    <div class="pagination-strip">
+      <button type="button" id="btn-prev-page" class="action-btn-outline" disabled>
+        ← PREV PAGE
+      </button>
+      <div class="page-counter">
+        PAGE <span id="current-page-num" class="accent-lime">01</span>
+      </div>
+      <button type="button" id="btn-next-page" class="action-btn-lime">
+        NEXT PAGE →
+      </button>
+    </div>
+  </main>
+
+  <!-- Multi-Store Arbitrage Comparison Modal -->
+  <div id="duel-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-game-title">
+    <div class="modal-frame">
+      <div class="modal-top">
+        <div>
+          <span class="section-index">VENDOR ARBITRAGE ANALYSIS // LIVE SPREAD</span>
+          <h2 id="modal-game-title" class="modal-heading">LOADING...</h2>
+        </div>
+        <button type="button" id="btn-close-modal" class="close-sq-btn" aria-label="Close modal">ESC ✕</button>
+      </div>
+
+      <div id="modal-body" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Watchlist Drawer -->
+  <aside id="lootbag-drawer" class="drawer-backdrop hidden" aria-label="Saved Watchlist">
+    <div class="drawer-frame">
+      <div class="drawer-top">
+        <div class="drawer-title-group">
+          <span id="drawer-bag-icon"></span>
+          <h2>SAVED WATCHLIST</h2>
+        </div>
+        <button type="button" id="btn-close-drawer" class="close-sq-btn" aria-label="Close Watchlist">✕</button>
+      </div>
+
+      <div class="drawer-metrics">
+        <div class="d-metric">
+          <span class="dm-label">MSRP TOTAL</span>
+          <span class="dm-val strike" id="bag-retail-total">$0.00</span>
+        </div>
+        <div class="d-metric">
+          <span class="dm-label">CURRENT COST</span>
+          <span class="dm-val" id="bag-sale-total">$0.00</span>
+        </div>
+        <div class="d-metric">
+          <span class="dm-label">NET SAVINGS</span>
+          <span class="dm-val accent-lime" id="bag-saved-total">$0.00</span>
+        </div>
+      </div>
+
+      <div id="lootbag-list" class="watchlist-items"></div>
+
+      <div class="drawer-bottom">
+        <button type="button" id="btn-clear-bag" class="clear-all-btn">CLEAR WATCHLIST</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="strict-footer">
+    <span>KEY//DELTA — PIXEL-MATRIX PRICE COMPARISON SYSTEM</span>
+    <span>DATA SOURCE: STEAM STORE &amp; VERIFIED KEY DISTRIBUTORS</span>
+  </footer>
+
+  <script src="sprites.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
